@@ -1,0 +1,47 @@
+import { HttpService } from '@nestjs/axios';
+import {
+  ForbiddenException,
+  Injectable,
+  NotImplementedException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { AppConfig } from '../../config/configuration';
+import { WhatsAppWebhookPayload } from './dto/webhook-payload.dto';
+
+@Injectable()
+export class WhatsappService {
+  constructor(
+    private readonly httpService: HttpService,
+    private readonly configService: ConfigService<AppConfig>,
+  ) {}
+
+  verifyWebhook(mode: string, token: string, challenge: string): string {
+    const verifyToken = this.configService.get('whatsapp.verifyToken', {
+      infer: true,
+    });
+
+    if (mode === 'subscribe' && token === verifyToken) {
+      return challenge;
+    }
+
+    throw new ForbiddenException('Invalid WhatsApp webhook verification');
+  }
+
+  parseIncomingMessages(
+    payload: WhatsAppWebhookPayload,
+  ): Array<{ from: string; text: string }> {
+    return payload.entry
+      .flatMap((entry) => entry.changes)
+      .flatMap((change) => change.value.messages ?? [])
+      .filter((message) => message.type === 'text' && message.text)
+      .map((message) => ({ from: message.from, text: message.text!.body }));
+  }
+
+  async sendMessage(to: string, text: string): Promise<never> {
+    // TODO: POST to `${whatsapp.apiUrl}/v20.0/${phoneNumberId}/messages` with
+    // this.httpService, authenticated via whatsapp.accessToken.
+    throw new NotImplementedException(
+      `Sending WhatsApp messages to ${to} is not yet implemented`,
+    );
+  }
+}

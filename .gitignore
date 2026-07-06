@@ -1,0 +1,35 @@
+# compiled output
+/dist
+/node_modules
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# coverage
+/coverage
+
+# env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# IDE
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# agent scratch files — keep local only, never commit
+IMPLEMENTATION.md
+NOTES.md
+TODO.md
+*.plan.md
+.claude/
+notes/
