@@ -15,19 +15,23 @@ export class ContractsService {
     );
   }
 
-  async deploy(dto: DeployContractDto): Promise<never> {
+  deploy(dto: DeployContractDto): Promise<never> {
     // TODO: build a CreateContract host function invocation, sign it with
     // dto.sourceSecret, and submit it via this.server.
-    throw new NotImplementedException(
-      `Deploying contract from wasm ${dto.wasmHash} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Deploying contract from wasm ${dto.wasmHash} is not yet implemented`,
+      ),
     );
   }
 
-  async invoke(dto: InvokeContractDto): Promise<never> {
+  invoke(dto: InvokeContractDto): Promise<never> {
     // TODO: build an InvokeHostFunction operation for dto.method/dto.args,
     // sign it with dto.sourceSecret, and submit it via this.server.
-    throw new NotImplementedException(
-      `Invoking ${dto.method} on ${dto.contractId} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Invoking ${dto.method} on ${dto.contractId} is not yet implemented`,
+      ),
     );
   }
 }

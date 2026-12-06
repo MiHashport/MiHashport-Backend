@@ -37,11 +37,14 @@ export class WhatsappService {
       .map((message) => ({ from: message.from, text: message.text!.body }));
   }
 
-  async sendMessage(to: string, text: string): Promise<never> {
-    // TODO: POST to `${whatsapp.apiUrl}/v20.0/${phoneNumberId}/messages` with
-    // this.httpService, authenticated via whatsapp.accessToken.
-    throw new NotImplementedException(
-      `Sending WhatsApp messages to ${to} is not yet implemented`,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `text` becomes the message body once implemented
+  sendMessage(to: string, text: string): Promise<never> {
+    // TODO: POST `text` to `${whatsapp.apiUrl}/v20.0/${phoneNumberId}/messages`
+    // with this.httpService, authenticated via whatsapp.accessToken.
+    return Promise.reject(
+      new NotImplementedException(
+        `Sending WhatsApp messages to ${to} is not yet implemented`,
+      ),
     );
   }
 }

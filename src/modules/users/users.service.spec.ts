@@ -16,7 +16,7 @@ describe('UsersService', () => {
         {
           provide: getRepositoryToken(User),
           useValue: {
-            create: jest.fn((dto) => dto),
+            create: jest.fn((dto: Partial<User>) => dto),
             save: jest.fn((user) => Promise.resolve({ id: '1', ...user })),
             findOne: jest.fn(),
           },

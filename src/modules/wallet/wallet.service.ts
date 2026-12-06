@@ -27,15 +27,19 @@ export class WalletService {
 
   async create(dto: CreateWalletDto): Promise<Wallet> {
     // TODO: encrypt the generated secret with WALLET_ENCRYPTION_KEY before persisting.
-    throw new NotImplementedException(
-      `Wallet creation for user ${dto.userId} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Wallet creation for user ${dto.userId} is not yet implemented`,
+      ),
     );
   }
 
-  async getBalance(stellarPublicKey: string): Promise<never> {
+  getBalance(stellarPublicKey: string): Promise<never> {
     // TODO: fetch balances from Horizon via the stellar module.
-    throw new NotImplementedException(
-      `Balance lookup for ${stellarPublicKey} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Balance lookup for ${stellarPublicKey} is not yet implemented`,
+      ),
     );
   }
 }

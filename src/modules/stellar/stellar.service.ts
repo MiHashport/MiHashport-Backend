@@ -26,17 +26,21 @@ export class StellarService {
     return this.server.loadAccount(publicKey);
   }
 
-  async sendPayment(dto: SendPaymentDto): Promise<never> {
+  sendPayment(dto: SendPaymentDto): Promise<never> {
     // TODO: build and submit a Stellar payment transaction via this.server.
-    throw new NotImplementedException(
-      `Payment to ${dto.destinationPublicKey} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Payment to ${dto.destinationPublicKey} is not yet implemented`,
+      ),
     );
   }
 
-  async swap(dto: SwapDto): Promise<never> {
+  swap(dto: SwapDto): Promise<never> {
     // TODO: build and submit a path payment strict send transaction for the swap.
-    throw new NotImplementedException(
-      `Swap from ${dto.sendAssetCode} to ${dto.destAssetCode} is not yet implemented`,
+    return Promise.reject(
+      new NotImplementedException(
+        `Swap from ${dto.sendAssetCode} to ${dto.destAssetCode} is not yet implemented`,
+      ),
     );
   }
 }
