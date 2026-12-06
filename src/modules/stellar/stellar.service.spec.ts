@@ -14,7 +14,9 @@ describe('StellarService', () => {
           provide: ConfigService,
           useValue: {
             get: (key: string) =>
-              key === 'stellar.network' ? network : 'https://horizon-testnet.stellar.org',
+              key === 'stellar.network'
+                ? network
+                : 'https://horizon-testnet.stellar.org',
           },
         },
       ],

@@ -8,9 +8,7 @@ export const envValidationSchema = Joi.object({
 
   DATABASE_URL: Joi.string().uri().required(),
 
-  STELLAR_NETWORK: Joi.string()
-    .valid('testnet', 'mainnet')
-    .default('testnet'),
+  STELLAR_NETWORK: Joi.string().valid('testnet', 'mainnet').default('testnet'),
   STELLAR_HORIZON_URL: Joi.string().uri().required(),
   SOROBAN_RPC_URL: Joi.string().uri().required(),
 

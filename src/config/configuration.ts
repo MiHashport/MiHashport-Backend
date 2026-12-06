@@ -27,7 +27,8 @@ export default (): AppConfig => ({
     url: process.env.DATABASE_URL ?? '',
   },
   stellar: {
-    network: (process.env.STELLAR_NETWORK as 'testnet' | 'mainnet') ?? 'testnet',
+    network:
+      (process.env.STELLAR_NETWORK as 'testnet' | 'mainnet') ?? 'testnet',
     horizonUrl: process.env.STELLAR_HORIZON_URL ?? '',
     sorobanRpcUrl: process.env.SOROBAN_RPC_URL ?? '',
   },
